@@ -94,9 +94,9 @@ void S21Matrix::SetRows(int rows) {
   if (rows < MIN_DIM - 1) {
     throw std::invalid_argument("Number of rows cannot be negative");
   }
-  if (rows > MAX_DIM)
-  {
-    throw std::invalid_argument("Number of rows cannot be more than " + std::to_string(MAX_DIM));
+  if (rows > MAX_DIM) {
+    throw std::invalid_argument("Number of rows cannot be more than " +
+                                std::to_string(MAX_DIM));
   }
   if (rows != rows_) {
     S21Matrix temp(rows, cols_);
@@ -114,9 +114,9 @@ void S21Matrix::SetCols(int cols) {
   if (cols < MIN_DIM - 1) {
     throw std::invalid_argument("Number of columns cannot be negative");
   }
-  if (cols > MAX_DIM)
-  {
-    throw std::invalid_argument("Number of columns cannot be more than " + std::to_string(MAX_DIM));
+  if (cols > MAX_DIM) {
+    throw std::invalid_argument("Number of columns cannot be more than " +
+                                std::to_string(MAX_DIM));
   }
   if (cols != cols_) {
     S21Matrix temp(rows_, cols);
