@@ -579,7 +579,7 @@ TEST(S21Matrix, InverseMatrix2) {
   A[0][1] = 0;
   A[1][0] = 0;
   A[1][1] = 0;
-  EXPECT_THROW(result = A.InverseMatrix(), std::invalid_argument);
+  EXPECT_THROW(result = A.InverseMatrix(), std::runtime_error);
 }
 
 TEST(S21Matrix, InverseMatrix3) {

@@ -359,7 +359,7 @@ S21Matrix S21Matrix::InverseMatrix() {
   SquareValidate();
   double determinant = this->Determinant();
   if (determinant == 0) {
-    throw std::invalid_argument("InverseMatrix: Determinant is zero");
+    throw std::runtime_error("InverseMatrix: Determinant is zero");
   }
 
   S21Matrix result(this->GetRows(), this->GetCols());
