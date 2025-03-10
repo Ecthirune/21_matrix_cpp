@@ -94,15 +94,19 @@ void S21Matrix::SetRows(int rows) {
   if (rows < MIN_DIM - 1) {
     throw std::invalid_argument("Number of rows cannot be negative");
   }
+  if (rows > MAX_DIM)
+  {
+    throw std::invalid_argument("Number of rows cannot be more than " + std::to_string(MAX_DIM));
+  }
   if (rows != rows_) {
-    S21Matrix complements_matrix(rows, cols_);
+    S21Matrix temp(rows, cols_);
     int minRows = std::min(rows_, rows);
     for (int i = 0; i < minRows; ++i) {
       for (int j = 0; j < cols_; ++j) {
-        complements_matrix(i, j) = matrix_[i][j];
+        temp(i, j) = matrix_[i][j];
       }
     }
-    *this = std::move(complements_matrix);
+    *this = std::move(temp);
   }
 }
 
@@ -110,17 +114,21 @@ void S21Matrix::SetCols(int cols) {
   if (cols < MIN_DIM - 1) {
     throw std::invalid_argument("Number of columns cannot be negative");
   }
+  if (cols > MAX_DIM)
+  {
+    throw std::invalid_argument("Number of columns cannot be more than " + std::to_string(MAX_DIM));
+  }
   if (cols != cols_) {
-    S21Matrix complements_matrix(rows_, cols);
+    S21Matrix temp(rows_, cols);
 
     int minCols = std::min(cols_, cols);
     for (int i = 0; i < rows_; ++i) {
       for (int j = 0; j < minCols; ++j) {
-        complements_matrix(i, j) = matrix_[i][j];
+        temp(i, j) = matrix_[i][j];
       }
     }
 
-    *this = std::move(complements_matrix);
+    *this = std::move(temp);
   }
 }
 
@@ -166,19 +174,19 @@ double* S21Matrix::operator[](int i) {
 
 S21Matrix& S21Matrix::operator=(const S21Matrix& other) {
   if (this != &other) {
-    S21Matrix complements_matrix(other.rows_, other.cols_);
+    S21Matrix temp(other.rows_, other.cols_);
     for (int i = 0; i < other.rows_; i++) {
       for (int j = 0; j < other.cols_; j++) {
-        complements_matrix.matrix_[i][j] = other.matrix_[i][j];
+        temp.matrix_[i][j] = other.matrix_[i][j];
       }
     }
     DeleteMatrix();
-    rows_ = complements_matrix.rows_;
-    cols_ = complements_matrix.cols_;
-    matrix_ = complements_matrix.matrix_;
-    complements_matrix.matrix_ = nullptr;
-    complements_matrix.rows_ = 0;
-    complements_matrix.cols_ = 0;
+    rows_ = temp.rows_;
+    cols_ = temp.cols_;
+    matrix_ = temp.matrix_;
+    temp.matrix_ = nullptr;
+    temp.rows_ = 0;
+    temp.cols_ = 0;
   }
   return *this;
 }

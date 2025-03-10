@@ -9,10 +9,12 @@ TEST_SRC = tests/main.cc
 TEST_EXE = test_runner.out
 OBJ_TEST = $(TEST_SRC:.cc=.o)
 
-.PHONY: all test clean
+.PHONY: all test clean s21_matrix_oop.a
 .DEFAULT_GOAL := all
 
-all: $(LIBTARGET) $(LIBTARGET_TEST)
+all: $(LIBTARGET) $(LIBTARGET_TEST) test 
+
+s21_matrix_oop.a: $(LIBTARGET)
 
 $(OBJ): $(SRC)
 	$(COMPILER) $(CFLAGS) -c $(SRC)

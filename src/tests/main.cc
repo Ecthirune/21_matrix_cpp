@@ -15,6 +15,24 @@ TEST(S21Matrix, Arguments_Constructor) {
   ASSERT_TRUE(matrix_a.GetCols() == 4);
 }
 
+TEST(S21Matrix, Resize_test) {
+  S21Matrix matrix_a(2, 2);
+  matrix_a[0][0] = 1;
+  matrix_a[0][1] = 2;
+  matrix_a[1][0] = 3;
+  matrix_a[1][1] = 4;
+  matrix_a.SetCols(3);
+  matrix_a.SetRows(3);
+  ASSERT_EQ(matrix_a[0][0], 1);
+  ASSERT_EQ(matrix_a[0][1], 2);
+  ASSERT_EQ(matrix_a[1][0], 3);
+  ASSERT_EQ(matrix_a[1][1], 4);
+  ASSERT_EQ(matrix_a[2][2], 0);
+  matrix_a.SetRows(1);
+  matrix_a.SetCols(1);
+  ASSERT_EQ(matrix_a[0][0], 1);
+}
+
 TEST(S21Matrix, Exception_Constructor1) {
   EXPECT_THROW(S21Matrix(-2, 5), std::invalid_argument);
 }
@@ -34,6 +52,8 @@ TEST(S21Matrix, Mutator_exception) {
   S21Matrix matrix_a(4, 4);
   EXPECT_THROW(matrix_a.SetRows(-2), std::invalid_argument);
   EXPECT_THROW(matrix_a.SetCols(-2), std::invalid_argument);
+  EXPECT_THROW(matrix_a.SetRows(46341), std::invalid_argument);
+  EXPECT_THROW(matrix_a.SetCols(46341), std::invalid_argument);
 }
 
 TEST(S21Matrix, Copy_Constructor) {
@@ -163,20 +183,6 @@ TEST(S21Matrix, Mul_number_test) {
     }
   }
   S21Matrix matrix_c = matrix_a * 2;
-  std::cout << "marix_c:" << std::endl;
-  for (int i = 0; i < 4; i++) {
-    for (int j = 0; j < 4; j++) {
-      std::cout << matrix_c[i][j];
-    }
-    std::cout << " " << std::endl;
-  }
-  std::cout << "matrix_b:" << std::endl;
-  for (int i = 0; i < 4; i++) {
-    for (int j = 0; j < 4; j++) {
-      std::cout << matrix_b[i][j];
-    }
-    std::cout << " " << std::endl;
-  }
   ASSERT_TRUE(matrix_c.EqualMatrix(matrix_b));
   matrix_a.MulNumber(2);
   ASSERT_TRUE(matrix_a.EqualMatrix(matrix_b));
