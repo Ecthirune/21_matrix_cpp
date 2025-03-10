@@ -55,12 +55,12 @@ class S21Matrix {
 
   // comparison methods
   bool SizeComparison(const S21Matrix& other);
-  bool EqualMatrix(const S21Matrix& other) const;
+  bool EqMatrix(const S21Matrix& other) const;
 
   // arithmetic methods
   void SumMatrix(const S21Matrix& other);
   void SubMatrix(const S21Matrix& other);
-  void MulNumber(double num);
+  void MulNumber(const double num);
   void MulMatrix(const S21Matrix& other);
   S21Matrix Minor(int exclude_row, int exclude_col);
   S21Matrix Transpose();

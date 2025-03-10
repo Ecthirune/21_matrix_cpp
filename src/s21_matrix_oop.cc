@@ -132,7 +132,7 @@ void S21Matrix::SetCols(int cols) {
   }
 }
 
-bool S21Matrix::EqualMatrix(const S21Matrix& other) const {
+bool S21Matrix::EqMatrix(const S21Matrix& other) const {
   bool res = false;
   if (other.matrix_ != nullptr)
     if (rows_ == other.rows_ && cols_ == other.cols_) {
@@ -210,7 +210,7 @@ void S21Matrix::SubMatrix(const S21Matrix& other) {
     for (int j = 0; j < cols_; j++) matrix_[i][j] -= other.matrix_[i][j];
 }
 
-void S21Matrix::MulNumber(double num) {
+void S21Matrix::MulNumber(const double num) {
   for (int i = 0; i < rows_; i++) {
     for (int j = 0; j < cols_; j++) {
       matrix_[i][j] = matrix_[i][j] * num;
@@ -241,7 +241,7 @@ S21Matrix S21Matrix::Transpose() {
 }
 
 bool S21Matrix::operator==(const S21Matrix& other) const {
-  return EqualMatrix(other);
+  return EqMatrix(other);
 };
 
 S21Matrix& S21Matrix::operator+=(const S21Matrix& other) {

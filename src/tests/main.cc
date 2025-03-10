@@ -1,7 +1,9 @@
+#include <gtest/gtest.h>
+
 #include <cmath>
 #include <exception>
 
-#include "tests.h"
+#include "../s21_matrix_oop.h"
 
 TEST(S21Matrix, Default_Constructor) {
   S21Matrix matrix_a;
@@ -84,7 +86,7 @@ TEST(S21Matrix, Equal_test1) {
       matrix_a[i][j] = i + j;
       matrix_b[i][j] = i + j;
     }
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_b));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_b));
 }
 
 TEST(S21Matrix, Equal_test2) {
@@ -96,7 +98,7 @@ TEST(S21Matrix, Equal_test2) {
       matrix_b[i][j] = i + j;
     }
   matrix_a[0][0] = -15;
-  ASSERT_FALSE(matrix_a.EqualMatrix(matrix_b));
+  ASSERT_FALSE(matrix_a.EqMatrix(matrix_b));
 }
 
 TEST(S21Matrix, Index_out_of_range) {
@@ -141,7 +143,7 @@ TEST(S21Matrix, Sum_matrix) {
   }
   matrix_a.SumMatrix(matrix_b);
 
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, Sum_matrix_invalid_range) {
@@ -164,7 +166,7 @@ TEST(S21Matrix, Sub_matrix) {
   }
   matrix_a.SubMatrix(matrix_b);
 
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, Sub_matrix_invalid_range) {
@@ -183,9 +185,9 @@ TEST(S21Matrix, Mul_number_test) {
     }
   }
   S21Matrix matrix_c = matrix_a * 2;
-  ASSERT_TRUE(matrix_c.EqualMatrix(matrix_b));
+  ASSERT_TRUE(matrix_c.EqMatrix(matrix_b));
   matrix_a.MulNumber(2);
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_b));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_b));
 }
 
 TEST(S21Matrix, Mul_matrix) {
@@ -222,7 +224,7 @@ TEST(S21Matrix, Mul_matrix) {
   matrix_c[2][2] = 10;
   matrix_a.MulMatrix(matrix_b);
 
-  ASSERT_TRUE(matrix_c.EqualMatrix(matrix_a));
+  ASSERT_TRUE(matrix_c.EqMatrix(matrix_a));
 }
 
 TEST(S21Matrix, Mul_matrix_invalid_size) {
@@ -242,7 +244,7 @@ TEST(S21Matrix, Transpose_matrix) {
     }
   }
   S21Matrix matrix_c = matrix_a.Transpose();
-  ASSERT_TRUE(matrix_c.EqualMatrix(matrix_b));
+  ASSERT_TRUE(matrix_c.EqMatrix(matrix_b));
 }
 TEST(S21Matrix, Transpose_matrix2) {
   S21Matrix matrix_a(2, 4);
@@ -258,7 +260,7 @@ TEST(S21Matrix, Transpose_matrix2) {
     }
   }
   S21Matrix matrix_c = matrix_a.Transpose();
-  ASSERT_TRUE(matrix_c.EqualMatrix(matrix_b));
+  ASSERT_TRUE(matrix_c.EqMatrix(matrix_b));
 }
 
 TEST(S21Matrix, Self_Assigment) {
@@ -268,7 +270,7 @@ TEST(S21Matrix, Self_Assigment) {
   matrix_a[1][0] = 3;
   matrix_a[1][1] = 4;
   matrix_a = matrix_a;
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_a));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_a));
 }
 
 TEST(S21Matrix, Assignment_Different_Sizes) {
@@ -346,7 +348,7 @@ TEST(S21Matrix, SelfSum_overloaded) {
   }
   matrix_a += matrix_a;
   matrix_c.SumMatrix(matrix_b);
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, SelfSub_overloaded) {
@@ -362,7 +364,7 @@ TEST(S21Matrix, SelfSub_overloaded) {
   }
   matrix_a -= matrix_a;
   matrix_c.SubMatrix(matrix_b);
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, SelfSub_overloaded_throw) {
@@ -384,8 +386,8 @@ TEST(S21Matrix, SelfSub_overloaded_throw) {
   }
 
   EXPECT_THROW(matrix_b.SubMatrix(matrix_a), std::invalid_argument);
-  ASSERT_TRUE(matrix_b.EqualMatrix(matrix_d));
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_b.EqMatrix(matrix_d));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, Overloaded_mult_self) {
@@ -406,7 +408,7 @@ TEST(S21Matrix, Overloaded_mult) {
   }
   EXPECT_NO_THROW(matrix_a *= matrix_b);
   matrix_c.MulMatrix(matrix_b);
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, Overloaded_mult_exception) {
@@ -429,7 +431,7 @@ TEST(S21Matrix, Overloaded_mult_number) {
   result(0, 1) = 2;
   result(1, 0) = 2;
   result(1, 1) = 4;
-  ASSERT_TRUE(matrix_a.EqualMatrix(result));
+  ASSERT_TRUE(matrix_a.EqMatrix(result));
 }
 
 TEST(S21Matrix, Overloaded_mult_number2) {
@@ -449,7 +451,7 @@ TEST(S21Matrix, Overloaded_mult_number2) {
   result(1, 1) = 2;
   result(2, 0) = 4;
   result(2, 1) = 8;
-  ASSERT_TRUE(matrix_a.EqualMatrix(result));
+  ASSERT_TRUE(matrix_a.EqMatrix(result));
 }
 
 TEST(S21Matrix, Mult_with_result) {
@@ -473,7 +475,7 @@ TEST(S21Matrix, Mult_with_result) {
   result(0, 1) = 0;
   result(1, 0) = 17;
   result(1, 1) = 0;
-  ASSERT_TRUE(matrix_c.EqualMatrix(result));
+  ASSERT_TRUE(matrix_c.EqMatrix(result));
 }
 
 TEST(S21Matrix, Overloaded_mult_exception2) {
@@ -494,7 +496,7 @@ TEST(S21Matrix, Overloaded_substraction) {
     }
   }
   EXPECT_NO_THROW(matrix_a = matrix_a - matrix_b);
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, Overloaded_substraction_exception) {
@@ -521,7 +523,7 @@ TEST(S21Matrix, Overloaded_summation) {
     }
   }
   EXPECT_NO_THROW(matrix_a = matrix_a + matrix_b);
-  ASSERT_TRUE(matrix_a.EqualMatrix(matrix_c));
+  ASSERT_TRUE(matrix_a.EqMatrix(matrix_c));
 }
 
 TEST(S21Matrix, Overloaded_summation_exception) {
@@ -560,7 +562,7 @@ TEST(S21Matrix, CalcComplements) {
 
   result = A.CalcComplements();
 
-  EXPECT_TRUE(result.EqualMatrix(expected));
+  EXPECT_TRUE(result.EqMatrix(expected));
 }
 
 TEST(S21Matrix, InverseMatrix) {
@@ -568,7 +570,7 @@ TEST(S21Matrix, InverseMatrix) {
   A[0][0] = 1;
   result = A.InverseMatrix();
   expected[0][0] = 1;
-  EXPECT_TRUE(result.EqualMatrix(expected));
+  EXPECT_TRUE(result.EqMatrix(expected));
 }
 
 TEST(S21Matrix, InverseMatrix2) {
@@ -604,7 +606,7 @@ TEST(S21Matrix, InverseMatrix3) {
 
   result = A.InverseMatrix();
 
-  EXPECT_TRUE(result.EqualMatrix(expected));
+  EXPECT_TRUE(result.EqMatrix(expected));
 }
 
 TEST(S21Matrix, InverseMatrix4) {
